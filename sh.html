@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Signup Page</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+    .container {
+      background: #fff;
+      width: 350px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+    .container h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .input-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      color: #555;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #5563c1;
+    }
+    .toggle-text {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+    .toggle-text span {
+      color: #667eea;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #signupForm {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Login Form -->
+    <form id="loginForm">
+      <h2>Login</h2>
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" required>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" required>
+      </div>
+      <button type="submit" class="btn">Login</button>
+      <p class="toggle-text">Don’t have an account? <span onclick="toggleForm()">Sign Up</span></p>
+    </form>
+
+    <!-- Signup Form -->
+    <form id="signupForm">
+      <h2>Sign Up</h2>
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" required>
+      </div>
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" required>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" required>
+      </div>
+      <div class="input-group">
+        <label>Confirm Password</label>
+        <input type="password" required>
+      </div>
+      <button type="submit" class="btn">Create Account</button>
+      <p class="toggle-text">Already have an account? <span onclick="toggleForm()">Login</span></p>
+    </form>
+  </div>
+
+  <script>
+    // Form toggle
+    function toggleForm() {
+      document.getElementById("loginForm").style.display =
+        document.getElementById("loginForm").style.display === "none" ? "block" : "none";
+      document.getElementById("signupForm").style.display =
+        document.getElementById("signupForm").style.display === "none" ? "block" : "none";
+    }
+
+    // Handle login
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop page refresh
+      alert("Login button clicked ✅ (Yaha backend connect hoga)");
+    });
+
+    // Handle signup
+    document.getElementById("signupForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop page refresh
+      alert("Signup button clicked ✅ (Yaha backend connect hoga)");
+    });
+  </script>
+
+</body>
+</html>

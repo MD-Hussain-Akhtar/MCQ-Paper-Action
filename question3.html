@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MCQ Quiz App</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --muted: #94a3b8;
+      --text: #e5e7eb;
+      --accent: #22c55e;
+      --accent-2: #3b82f6;
+      --danger: #ef4444;
+      --option: #1f2937;
+      --option-pressed: #0b1220;
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(0, 0, 0, .25);
+      --space: clamp(12px, 3.5vw, 18px);
+      --maxw: 560px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f6fb;
+        --card: #fff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --option: #f1f5f9;
+        --option-pressed: #e2e8f0;
+        --shadow: 0 10px 20px rgba(2, 6, 23, .08);
+      }
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: max(var(--space), env(safe-area-inset-top)) var(--space) calc(var(--space)+env(safe-area-inset-bottom));
+      gap: var(--space);
+    }
+
+    .header {
+      max-width: var(--maxw);
+      margin: auto;
+      display: grid;
+      gap: 10px;
+    }
+
+    .title {
+      font-size: clamp(20px, 5.5vw, 28px);
+      font-weight: 800;
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .quiz-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      max-width: var(--maxw);
+      margin: auto;
+      padding: calc(var(--space)*1.1);
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
+    }
+
+    .progress {
+      height: 8px;
+      background: rgba(148, 163, 184, .25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress>span {
+      display: block;
+      height: 100%;
+      width: var(--w, 0%);
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      transition: width .3s ease;
+    }
+
+    .question {
+      font-size: clamp(18px, 4.8vw, 22px);
+      font-weight: 700;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      background: var(--option);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(148, 163, 184, .15);
+      transition: .2s;
+      cursor: pointer;
+    }
+
+    .option:active {
+      background: var(--option-pressed);
+    }
+
+    .option.correct {
+      background: rgba(34, 197, 94, .18);
+      border-color: rgba(34, 197, 94, .35);
+    }
+
+    .option.wrong {
+      background: rgba(239, 68, 68, .18);
+      border-color: rgba(239, 68, 68, .35);
+    }
+
+    .actions {
+      max-width: var(--maxw);
+      margin: auto;
+      display: grid;
+      gap: 10px;
+    }
+
+    button.primary {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      color: white;
+      font-weight: 700;
+      border: none;
+      padding: 14px 16px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    button.primary:active {
+      transform: scale(.98);
+    }
+
+    #downloadBtn {
+      display: none;
+    }
+
+    #result h2 {
+      margin: 8px 0 4px;
+      font-size: 22px;
+    }
+
+    #result h3 {
+      margin: 14px 0 8px;
+      font-size: 16px;
+    }
+
+    #result ol {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Question Tracker */
+    .question-tracker {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .question-box {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background-color: var(--muted);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .question-box.answered {
+      background-color: var(--accent);
+      color: white;
+    }
+
+    .question-box.current {
+      border: 2px solid var(--accent-2);
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+  <a href="index.html"><button class="primary">⬅</button></a>
+  <div class="app">
+    <header class="header">
+      <div id="google_translate_element"></div>
+      <div class="title">MCQ Quiz</div>
+      <div class="subtle" id="statusText">Question 1</div>
+      <div class="progress"><span id="bar" style="--w:0%"></span></div>
+      <div class="question-tracker" id="questionTracker"></div>
+    </header>
+
+    <main class="quiz-card">
+      <div id="quiz"></div>
+      <div id="result"></div>
+    </main>
+
+    <div class="actions">
+      <button id="downloadBtn" class="primary" onclick="downloadPDF()">📄 Download PDF</button>
+    </div>
+  </div>
+
+  <script>
+      const questions = [
+  { q:"Where must the receiver keep the WP after it is issued?", options:["Display at the job site or in his possession","in the control room.","Within 75 of the work site.","With senior crew member."], answer:0 },
+  { q:"When can a receiver leave the Job Site?", options:["When the issuer has given permission","Before confined space entry","When gas test read 0.0% LEL","When all hot work is stopped."], answer:0 },
+  { q:"P.A.S.S. stands for? (4 points)", options:["Pull the pin, Aim at the base, Squeeze the lever, Sweep from side to side"], answer:0 },
+  { q:"Can water be used to extinguish Class-C fires?", options:["YES","NO","MAYBE"], answer:1 },
+  { q:"Who must sign an issuer's certificate?", options:["The issuer’s foreman","His superintendent","The designated Representative","The issuer."], answer:2 },
+  { q:"How long is the validity of a certificate issued?", options:["90 Days","One Year","Two Years","Six Months"], answer:2 },
+  { q:"Why do we use the work permit system?", options:["To renew certificate.","To monitor contractor work hours.","To log accident.","To prevent accident"], answer:3 },
+  { q:"We use work permits in hazardous areas to:", options:["Check expired certificate","Identify alternate receivers","Be sure hazards & precautions are known","Use a designated representative"], answer:2 },
+  { q:"What two things must the issuer do before issuing a WP?", options:["Check the receiver’s certificate and get counter signatures.","Renew certificate and get counter signature.","Provide First Aid and assign a fire watch.","Close the work permits and check the receiver's cert."], answer:0 },
+  { q:"Who goes on the joint site inspection?", options:["The receiver and gas tester","The issuer and the area foreman.","The issuer and the gas tester","The issuer and the receiver."], answer:3 },
+  { q:"Choose 2 methods of isolating equipment.", options:["Install tags and purge","Remove piping and install blinds","Shut down and clean","Install locks and take gas tests"], answer:1 },
+  { q:"Removing fuses from electrical circuit or disconnecting electric wiring is an example of what.", options:["Isolating electrical equipment","Locking electrical equipment","Cleaning electrical equipment","Purging electrical equipment"], answer:0 },
+  { q:"Installing locks and tags on electrical breakers prevents accidental.", options:["Start up equipment","Blind installation","Purging equipment","Nitrogen release"], answer:0 },
+  { q:"What is the different between Hot and Cold work?", options:["Hot uses ignition source","Cold uses an ignition source","Both use an ignition source","Neither use an ignition source"], answer:0 },
+  { q:"Cold Work includes?", options:["Scaffold building and using back hoe","Abrasive blasting and painting","Sand removal and scaffold building","Brush painting and abrasive blasting"], answer:3 },
+  { q:"A release of hazardous liquid or gases permit is required when?", options:["Pipe fitters open a line or install blinds.","Operators release hydrocarbon to burn","Craftsmen build scaffold","Operators drained equipment"], answer:0 },
+  { q:"When preparing equipment for maintenance work, the issuer must make sure it is,", options:["Isolate repaired and certified.","Electrified isolated and shut down.","De-energized with the power turned on.","Shut down, isolate and de-energized"], answer:3 },
+  { q:"Restricted areas include.", options:["Pump stations, sewage plant, and wells","Communication building, wells, fenced areas","Wells, loading piers, welding shops","Wells, office buildings, welding shops"], answer:0 },
+  { q:"If it has not been decided if an area is restricted, who makes the final decision?", options:["Loss prevention","The department Manager","The area superintendent","Refer to GI 2.100"], answer:2 },
+  { q:"What is discussed during the Joint Site Inspection?", options:["Scope of work and equipment to be used.","Check the fire watch's certificates","GF 2.709 requirements.","Designated representative's qualification"], answer:0 },
+  { q:"Who should be the first organization to install locks and tags?", options:["Receiver","Maintenance","Operations","Power distribution"], answer:2 },
+  { q:"What must operations do before removing their locks and tags", options:["Clean and purge the breaker","Take gas tests and restart the equipment","Make sure the equipment can be safely started","Make sure the equipment is gas-free"], answer:2 },
+  { q:"The receiver must stop work if:", options:["He cannot find the issuer","The designated representative must leave","The issuer leaves the jobsite","The work site becomes unsafe"], answer:3 },
+  { q:"What must the receiver do if he stops the work?", options:["Tell the issuer","Tell the designated representative","Tell his immediate supervisor","Tell the senior crafts man"], answer:0 },
+  { q:"What type of fire extinguisher is used for Class-A fires (like wood and paper)?", options:["Dry chemical powder","CO2 (carbon dioxide)","Water","Foam"], answer:2 },
+  { q:"How long must the issuer keep closed work permit on file?", options:["30 Days","60 Days","3 Years","3 Months"], answer:2 },
+  { q:"Covering sewers is required by which work permit?", options:["Entry","Hot","Cold","Release"], answer:1 },
+  { q:"Choose three (3) things you should check before issuing a release permit", options:["Safety harness, belt and glass","Wind direction, drainage and ignition source","Sewers, man way and air movers","Ignition source, gloves and safety shoes"], answer:1 },
+  { q:"A work permit issuer is responsible for?", options:["The receiver certificate","Equipment or a work area","Extending certificate","Nothing, once he issue a work permit"], answer:1 },
+  { q:"An issuer has which responsibility", options:["Defines safety precautions & sign the work permit","Defines precautions & stand in for the receiver.","Issues & receives work permit","Supervise the crew & sign the work permit."], answer:0 },
+  { q:"A receiver is?", options:["Senior craftsman","Designated representative","Senior craftsman manager","Qualified engineer"], answer:1 },
+  { q:"The receiver's main responsibilities include:", options:["Complying with safety precaution & signing the work permit.","Being the designated representative","Filling in for the issuer when the issuer must leave","Responding to operational emergencies"], answer:0 },
+  { q:"Who goes on Joint Site Inspection?", options:["Designated Craftsmen","Issuer and designated Rep.","Receiver and Senior Craftsman.","Issuer and Receiver."], answer:3 },
+  { q:"Why is it important that the issuer tell the receiver about safety hazards he may find at a Job Site?", options:["The receiver may not have worked in the area before.","The receiver does not read the WP.","The receiver must respond to emergencies","The receiver must take gas tests"], answer:0 },
+  { q:"Fire is made up of four basic components including fuel, heat of an ignition source, _______, and a chain reaction", options:["Combustion","Wind","Oxygen","Carbon Monoxide"], answer:2 },
+  { q:"Fall protection rule for construction, workers must be protected from fall when they are on walking/working surfaces that are __________ or more above a lower level.", options:["4 feet","6 feet","10 feet","24 feet"], answer:1 },
+  { q:"Which of the following can cause combustible materials to start fire?", options:["Welding","Portable heating equipment","Smoking","All of the above"], answer:3 },
+  { q:"What are the hazards of welding in confined spaces?", options:["Fire","Explosion","Asphyxiation","All of the above"], answer:3 },
+  { q:"Choose three (3) things you should check before issuing a release permit", options:["Safety harness, belt and glass","Wind direction, drainage and ignition source","Sewers, man way and air movers","Ignition source, gloves and safety shoes"], answer:1 },
+  { q:"What is oxygen deficiency?", options:["A lower than normal amount of oxygen","A higher than normal level of hydrogen sulfide","Too much oxygen","Oxygen that is not pure"], answer:0 },
+  { q:"If it has not been decided if an area is restricted, who makes the final decision?", options:["Loss prevention","The department Manager","The area superintendent","Refer to GI 2.100"], answer:2 },
+  { q:"Confined space hazards include:", options:["Engulfment by materials in the confined space","Hazardous atmospheres such as oxygen deficiency or enrichment.","Toxic or flammable contaminants.","All of the above"], answer:3 },
+  { q:"The oxygen content of oxygen enriched air is:", options:["Less than 21 percent","Greater than 21 percent.","Less than 19 percent.","Greater than 23.5 percent"], answer:3 },
+  { q:"The best type of fire extinguisher to use on combustible metals is a class:", options:["Class A","Class B","Class C","Class D"], answer:3 },
+  { q:"The primary hazard in excavation work is", options:["Falls","Cave-ins","Drowning","Electrocution"], answer:1 },
+  { q:"Personal protective equipment is the ________ defense against any unexpected hazard.", options:["First","Last","Best","Only"], answer:1 },
+  { q:"The receiver's main responsibilities include:", options:["Complying with safety precaution & signing the work permit.","Being the designated representative","Filling in for the issuer when the issuer must leave","Responding to operational emergencies"], answer:0 },
+  { q:"Why do receivers go on the joint site inspection with issuer?", options:["For the receiver to take gas tests","To start the work","To check the fire watch's certification","To discuss hazard and risks"], answer:3 },
+  { q:"Work permits must be issued for:", options:["Specific tools and general locations","Specific work at a specific locations","General work at a general location","General equipment at small work sites"], answer:1 },
+  { q:"What are the (2) important reasons for using work permits?", options:["To designate representatives & communicate","To track contractors & manage emergencies","To track work hours & contractor names","To communicate & control work."], answer:3 },
+  { q:"Eye injuries can result from.", options:["Poor ventilation","Removing machine guards.","Wearing eye protection","Both 1 and 2."], answer:3 }
+];
+
+    let current = 0, score = 0, wrongAnswers = [], correctAnswers = [], answered = {};
+
+    function updateProgress() {
+      const pct = Math.min(100, Math.round((current / questions.length) * 100));
+      document.getElementById('bar').style.setProperty('--w', pct + '%');
+      document.getElementById('statusText').textContent = `Question ${current + 1} of ${questions.length}`;
+    }
+
+    function renderTracker() {
+      const tracker = document.getElementById('questionTracker');
+      tracker.innerHTML = '';
+      questions.forEach((q, index) => {
+        const box = document.createElement('div');
+        box.textContent = index + 1;
+        box.className = 'question-box';
+        if (answered[index]) box.classList.add('answered');
+        if (current === index) box.classList.add('current');
+        box.onclick = () => { current = index; loadQuestion(); renderTracker(); };
+        tracker.appendChild(box);
+      });
+    }
+
+    function loadQuestion() {
+      if (current >= questions.length) { showResult(); return; }
+      updateProgress(); renderTracker();
+      const q = questions[current];
+      const quizDiv = document.getElementById('quiz');
+      document.getElementById('result').innerHTML = '';
+      let optionsHtml = q.options.map((opt, i) => {
+        let cls = "";
+        if (answered[current]) {
+          if (i === q.answer) cls = "correct";
+          if (i === answered[current].selected && i !== q.answer) cls = "wrong";
+        }
+        return `<button class="option ${cls}" onclick="checkAnswer(${i})" ${answered[current] ? "disabled" : ""}>${opt}</button>`;
+      }).join('');
+      quizDiv.innerHTML = `<div class="question">Q${current + 1}. ${q.q}</div>
+    <div class="options">${optionsHtml}</div>
+    <div style="display:flex;justify-content:space-between;margin-top:10px;">
+      <button class="primary" onclick="prevQuestion()" ${current === 0 ? "disabled" : ""}>⬅ Previous</button>
+      <button class="primary" onclick="nextQuestion()">${current === questions.length - 1 ? "Finish ➡" : "Next ➡"}</button>
+    </div>`;
+    }
+
+    function checkAnswer(selected) {
+      const q = questions[current];
+      const options = document.querySelectorAll('.option');
+      options.forEach((o, i) => {
+        o.disabled = true;
+        if (i === q.answer) o.classList.add('correct');
+        if (i === selected && i !== q.answer) o.classList.add('wrong');
+      });
+      answered[current] = { selected };
+      renderTracker();
+      if (selected === q.answer) { score++; correctAnswers.push({ q: q.q, ans: q.options[selected] }); }
+      else { wrongAnswers.push({ q: q.q, ans: q.options[selected], correct: q.options[q.answer] }); }
+    }
+
+    function nextQuestion() {
+      if (!answered[current]) { alert("⚠️ Please answer this question before moving next."); return; }
+      if (current < questions.length - 1) { current++; loadQuestion(); } else { showResult(); }
+    }
+
+    function prevQuestion() { if (current > 0) { current--; loadQuestion(); } }
+
+    function showResult() {
+      updateProgress();
+      const resultDiv = document.getElementById('result');
+      const quizDiv = document.getElementById('quiz');
+      let html = `<h2>Result</h2><p>Score: ${score} / ${questions.length}</p>`;
+      html += '<h3>Correct Answers:</h3><ol>';
+      correctAnswers.forEach(c => { html += `<li><b>${c.q}</b><br/>✅ Your Answer: ${c.ans}</li>`; });
+      html += '</ol><h3>Wrong Answers:</h3><ol>';
+      wrongAnswers.forEach(w => { html += `<li><b>${w.q}</b><br/>❌ Your Answer: ${w.ans}<br/>✅ Correct: ${w.correct}</li>`; });
+      html += '</ol>';
+      resultDiv.innerHTML = html;
+      document.getElementById('downloadBtn').style.display = 'block';
+      quizDiv.innerHTML = '';
+      document.getElementById('statusText').textContent = 'Completed';
+      document.getElementById('bar').style.setProperty('--w', '100%');
+    }
+
+    function downloadPDF() {
+      const element = document.getElementById('result');
+      html2pdf().set({ margin: 0.5, filename: 'quiz_results.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } }).from(element).save();
+    }
+
+    loadQuestion();
+  </script>
+
+  <script>
+    function googleTranslateElementInit() { new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element'); }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCQ Prep | Interview Preparation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="templatemo-electric-xtra.css" rel="stylesheet">
+  <style>
+      .menu-btn {
+      display: block;
+      padding: 14px 24px;
+      font-size: 18px;
+      font-weight: 600;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(90deg, #3b82f6, #22c55e);
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .Aramco_work{
+      color: aliceblue;
+    }
+    .map-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px; /* rounded corners */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15); /* soft shadow */
+}
+
+.map-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Background and Effects -->
+  <div class="grid-bg"></div>
+  <div class="gradient-overlay"></div>
+  <div class="scanlines"></div>
+  <div class="shapes-container">
+    <div class="shape shape-circle"></div>
+    <div class="shape shape-triangle"></div>
+    <div class="shape shape-square"></div>
+  </div>
+  <div id="particles"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo-link">
+        <svg class="logo-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#FF5E00;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#00B2FF;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <polygon points="20,2 38,14 38,26 20,38 2,26 2,14" fill="none" stroke="url(#logoGradient)" stroke-width="2"/>
+          <polygon points="20,8 32,16 32,24 20,32 8,24 8,16" fill="url(#logoGradient)" opacity="0.3"/>
+          <circle cx="20" cy="20" r="3" fill="url(#logoGradient)"/>
+        </svg>
+        <span class="logo-text">MCQ PREP</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#features" class="nav-link">Practice</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="menu-toggle" id="menuToggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="text-rotator">
+        <div class="text-set active">
+          <h1 class="glitch-text" data-text="MCQ PRACTICE">MCQ PRACTICE</h1>
+          <p class="subtitle">Prepare with 1000+ Questions & Mock Tests</p>
+        </div>
+        <div class="text-set">
+          <h1 class="glitch-text" data-text="INTERVIEW READY">INTERVIEW READY</h1>
+          <p class="subtitle">Master real interview questions with answers</p>
+        </div>
+        <div class="text-set">
+          <h1 class="glitch-text" data-text="CRACK EXAMS">CRACK EXAMS</h1>
+          <p class="subtitle">Boost your confidence with smart preparation</p>
+        </div>
+      </div>
+    </div>
+    <div class="cta-container">
+      <a href="#features" class="cta-button cta-primary">Start Practicing</a>
+      <a href="#about" class="cta-button cta-secondary">Learn More</a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <h2 class="section-title">Preparation Tools</h2>
+    <div class="features-container">
+      <div class="feature-tabs">
+        <div class="tab-item active" data-tab="subjects">📚 Subjects</div>
+        <div class="tab-item" data-tab="mocktests">📝 Mock Tests</div>
+        <div class="tab-item" data-tab="interview">🎯 Interview Qs</div>
+        <div class="tab-item" data-tab="performance">📊 Reports</div>
+        <div class="tab-item" data-tab="resources">🔗 Resources</div>
+      </div>
+      <div class="feature-content">
+        <div class="content-panel active" id="subjects">
+          <h3>Subject-Wise MCQ Practice</h3>
+          <p>Practice unlimited MCQs for subjects like Aptitude, Aramco_work_permit_exam_test, Computer Science, GK, and more.</p>
+          <ul class="feature-list">
+            <li><a class="Aramco_work" href="Aramco_work_permit_exam_test.html">Aramco_work_permit</a></li>
+            <li>Detailed explanations</li>
+            <li>Bookmark important questions</li>
+            <li>Regular updates</li>
+          </ul>
+        </div>
+        <div class="content-panel" id="mocktests">
+          <h3>Timed Mock Tests</h3>
+          <p>Simulate real exam conditions with mock tests designed to challenge and improve your speed & accuracy.</p>
+          <ul class="feature-list">
+            <li>Sectional and full-length tests</li>
+            <li>Instant results with solutions</li>
+            <li>All India rank comparison</li>
+            <li>Adaptive difficulty</li>
+          </ul>
+        </div>
+        <div class="content-panel" id="interview">
+          <h3>Interview Preparation</h3>
+          <p>Prepare with real interview questions and answers asked in top companies and exams.</p>
+          <ul class="feature-list">
+            <li ><button class="menu-btn"><a href="question.html">test 1</a></button></li>
+             <li ><button class="menu-btn"><a href="question2.html">test 2</a></button></li>
+            <li ><button class="menu-btn"><a href="question3.html">test 2</a></button></li>
+            <li>Expert tips and tricks</li>
+          </ul>
+        </div>
+        <div class="content-panel" id="performance">
+          <h3>Performance Reports</h3>
+          <p>Track your progress with smart analytics that highlight your strengths and weaknesses.</p>
+          <ul class="feature-list">
+            <li>Personalized scorecards</li>
+            <li>Accuracy & speed analysis</li>
+            <li>Growth tracking</li>
+            <li>Improvement suggestions</li>
+          </ul>
+        </div>
+        <div class="content-panel" id="resources">
+          <h3>Free Resources</h3>
+          <p>Access eBooks, notes, and study materials curated for competitive exams and interviews.</p>
+          <ul class="feature-list">
+            <li>Downloadable PDFs</li>
+            <li>Previous year papers</li>
+            <li>Video lectures</li>
+            <li>Community discussions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <h2 class="section-title">About MCQ Prep</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <h2>Helping You Succeed</h2>
+        <p>At MCQ PREP, we believe that preparation is the key to success. Our platform is designed to make exam preparation simple, effective, and result-oriented.</p>
+        <p>We provide subject-wise practice, mock exams, interview questions, and performance tracking to ensure you are fully prepared for any challenge.</p>
+        <p>Whether you’re preparing for government exams, college placements, or professional interviews – MCQ PREP is your trusted companion.</p>
+      </div>
+      <div class="about-visual">
+        <div class="about-graphic"></div>
+      </div>
+    </div>
+
+    <div class="about-content" style="margin-top: 80px;">
+      <div class="about-visual">
+        <div class="about-graphic-alt">
+          <div class="hexagon"></div>
+          <div class="hexagon"></div>
+          <div class="hexagon"></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <h2>Why Choose Us?</h2>
+        <p>We combine smart learning with modern technology to provide the best experience for students and job seekers.</p>
+        <p>Our team continuously updates content to match the latest exam patterns and interview trends.</p>
+        <p>Join thousands of learners who trust MCQ PREP to achieve their dreams with confidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="contact-container">
+      <div class="contact-form">
+        <form
+  action="https://formspree.io/f/mrbadean"
+  method="POST"
+>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+           <div class="form-group">
+            <label for="Mob">Phone Number</label>
+            <input type="tel" id="mob" name="mob" required>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+      </div>
+      <div class="contact-info">
+        <h3>Connect With Us</h3>
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div class="info-details">
+            <h4>Email</h4>
+            <p>mhussainakhter.com</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📱</div>
+          <div class="info-details">
+            <h4>Phone</h4>
+            <p>+91 8226939049</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🌐</div>
+          <div class="info-details">
+            <h4>Location</h4>
+            <p>Arha || jamui</p>
+          </div>
+        </div>
+        <div class="map-container">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14471.530949083783!2d85.82635860107364!3d24.936064346076442!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f24c1c9085054f%3A0x524eb074689e9f4!2sArha%2C%20Bihar!5e0!3m2!1sen!2sin!4v1757654699648!5m2!1sen!2sin" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade"
+    title="Google Map showing Arha, Bihar">
+  </iframe>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Service</a>
+        <a href="#careers">Careers</a>
+      </div>
+      <p class="copyright">
+        © 2025 MCQ PREP. All rights reserved. Preparing you for success.
+      </p>
+    </div>
+  </footer>
+
+  <script src="templatemo-electric-scripts.js"></script>
+</body>
+</html>

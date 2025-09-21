@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Text Viewer & Translator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+  <header class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6 text-center text-2xl font-bold shadow-md">
+    PDF Content Viewer
+  </header>
+
+  <!-- Google Translate Widget -->
+  <div class="flex justify-center mt-4">
+    <div id="google_translate_element"></div>
+  </div>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE},
+        'google_translate_element'
+      );
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- Extracted PDF Text -->
+  <main class="max-w-5xl mx-auto p-6 bg-white shadow-lg rounded-lg mt-6">
+    <h2 class="text-xl font-semibold mb-4">PDF Content:</h2>
+    <div class="space-y-4">
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+      <p>Curabitur ut dolor eget risus varius tincidunt. Suspendisse potenti.</p>
+      <p>Integer feugiat, metus ut viverra varius, justo nulla fermentum nulla, a imperdiet libero ipsum et magna.</p>
+      <!-- Add all extracted PDF text here -->
+    </div>
+  </main>
+
+  <footer class="text-center p-4 text-gray-600 text-sm mt-6">
+    &copy; 2025 Your Website. All rights reserved.
+  </footer>
+
+</body>
+</html>

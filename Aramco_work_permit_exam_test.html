@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Work Permit Q&A</title>
+ <style>
+  /* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #f9fafb;
+  color: #111827;
+}
+
+/* Back button */
+.back {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.back:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* Page title */
+h2 {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 20px;
+  color: #1f2937;
+}
+
+/* Top bar */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-bar {
+  flex: 1;
+  min-width: 200px;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+#google_translate_element {
+  min-width: 150px;
+}
+
+/* Q&A cards */
+.card {
+  background: #fff;
+  padding: 15px;
+  margin-bottom: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.question {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #2563eb;
+}
+
+.answer {
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+  .search-bar {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+}
+
+ </style>
+</head>
+
+<body>
+ <a class="back" href="index.html">⬅ Back</a>
+
+  <h2>📘 Work Permit Questions & Answers</h2>
+
+  <div class="top-bar">
+    <input type="text" id="search" class="search-bar" placeholder="🔍 Search questions...">
+    <div id="google_translate_element"></div>
+  </div>
+
+  <div id="qa-container"></div>
+
+  <script>
+    // Q&A Data
+    const data = [
+      { q: "Definition of work permit?", a: "Work permit is authorization to perform specific activities in a specific area." },
+      { q: "What is potential hazard?", a: "Anything that may cause harm to people, environment, assets, or business." },
+      { q: "What is restricted area?", a: "Location requiring work permit like 23m near H2S line or 15m near power line." },
+      { q: "What is unrestricted area?", a: "Any area outside restricted area; no work permit required." },
+      { q: "What is confined space?", a: "Area not designed for continuous occupancy with limited entry and exit." },
+      { q: "Example of confined space?", a: "Tanks, vessels, manholes, valve box, boiler, excavations >1.2m." },
+      {
+        q: "Work permit Form No, Color and GIs?",
+        a: `
+    <ul>
+      <li><b>SA Form 9873-1</b> (EO/LB) – <span style="color:goldenrod;">Yellow</span></li>
+      <li><b>SA Form 9873-2</b> (Hot WP) – <span style="color:red;">Red</span></li>
+      <li><b>SA Form 9873-3</b> (Cold WP) – <span style="color:blue;">Blue</span></li>
+      <li><b>SA Form 9873-4</b> (Confined Space WP) – <span style="color:green;">Green</span></li>
+      <li><b>WPR GI:</b> 2.100</li>
+      <li><b>Gas Test GI:</b> 2.709</li>
+      <li><b>LOTO:</b> 6.012</li>
+    </ul>
+  `
+      }
+
+      // 👉 aap yaha apne baaki ke questions/answers bhi add kar sakte ho
+    ];
+
+    function render() {
+      const container = document.getElementById("qa-container");
+      container.innerHTML = "";
+      let search = document.getElementById("search").value.toLowerCase();
+
+      data.forEach(item => {
+        if (item.q.toLowerCase().includes(search) || item.a.toLowerCase().includes(search)) {
+          let card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `<div class="question">Q: ${item.q}</div><div class="answer">A: ${item.a}</div>`;
+          container.appendChild(card);
+        }
+      });
+    }
+
+    document.getElementById("search").addEventListener("input", render);
+    render();
+  </script>
+
+  <!-- 🌐 Google Translate Widget -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        { pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
+        'google_translate_element'
+      );
+    }
+  </script>
+  <script type="text/javascript"
+    src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+
+</html>
